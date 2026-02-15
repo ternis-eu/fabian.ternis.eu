@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
             --color-bg: #f5f1eb;
@@ -34,6 +35,142 @@
             padding: 2rem 1.5rem;
             max-width: 800px;
             margin: 0 auto;
+        }
+
+        /* Navigation Styles */
+        .nav-container {
+            position: fixed;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out 0.5s forwards;
+        }
+
+        .nav-item {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(245, 241, 235, 0.9);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item:hover {
+            background: rgba(139, 115, 85, 0.15);
+            border-color: var(--color-accent);
+            transform: scale(1.1);
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--color-accent);
+            transition: stroke 0.3s ease;
+        }
+
+        .nav-item:hover svg {
+            stroke: var(--color-text);
+        }
+
+        /* Tooltip */
+        .nav-item::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: calc(100% + 1rem);
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--color-text);
+            color: var(--color-bg);
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: var(--font-body);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: calc(100% + 0.5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-right: 6px solid var(--color-text);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-item:hover::after,
+        .nav-item:hover::before {
+            opacity: 1;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 2rem;
+        }
+
+        /* Add padding on desktop for left nav */
+        @media (min-width: 901px) {
+            body {
+                padding-left: 8rem;
+            }
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 900px) {
+            .nav-container {
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 1rem;
+                transform: none;
+                flex-direction: row;
+                justify-content: center;
+                gap: 0.75rem;
+                padding: 0.75rem;
+                background: rgba(245, 241, 235, 0.95);
+                border-bottom: 1px solid var(--color-border);
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-item {
+                width: 40px;
+                height: 40px;
+            }
+
+            .nav-item svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .nav-item::after,
+            .nav-item::before {
+                display: none;
+            }
+
+            body {
+                padding-top: 5rem;
+            }
         }
 
         header {
@@ -258,19 +395,38 @@
     </style>
 </head>
 <body>
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <a href="#about" class="nav-item" data-tooltip="Über mich">
+            <i data-lucide="user"></i>
+        </a>
+        <a href="#socials" class="nav-item" data-tooltip="Socials">
+            <i data-lucide="share-2"></i>
+        </a>
+        <a href="#portfolio" class="nav-item" data-tooltip="Portfolio">
+            <i data-lucide="briefcase"></i>
+        </a>
+        <a href="#projects" class="nav-item" data-tooltip="Projekte">
+            <i data-lucide="code"></i>
+        </a>
+        <a href="#current" class="nav-item" data-tooltip="Momentan">
+            <i data-lucide="zap"></i>
+        </a>
+    </nav>
+
     <header>
         <h1>Fabian Ternis</h1>
         <p class="intro">Selbsterlernter Webentwickler aus Deutschland</p>
         <p class="subtitle">Rheinland-Pfalz • Laravel PHP</p>
     </header>
 
-    <section>
+    <section id="about">
         <h2>Über mich</h2>
         <p>Ich bin ein leidenschaftlicher Webentwickler, der sich das Handwerk selbst beigebracht hat. Meine Expertise liegt in der Entwicklung mit Laravel PHP, und ich habe zahlreiche Projekte realisiert – von Portfolio-Seiten bis hin zu komplexen Hosting-Plattformen.</p>
         <p>Basierend in Rheinland-Pfalz, Deutschland, arbeite ich kontinuierlich an neuen Ideen und Projekten, die das Web bereichern.</p>
     </section>
 
-    <section>
+    <section id="socials">
         <h2>Socials</h2>
         <div class="portfolio-links">
             <a href="https://github.com/michaelninder" class="portfolio-link" target="_blank">
@@ -282,7 +438,7 @@
         </div>
     </section>
 
-    <section>
+    <section id="portfolio">
         <h2>Portfolio-Seiten</h2>
         <div class="portfolio-links">
             <a href="https://fabianternis.de" class="portfolio-link" target="_blank">fabianternis.de</a>
@@ -294,7 +450,7 @@
         </div>
     </section>
 
-    <section>
+    <section id="projects">
         <h2>Projekte</h2>
         
         <div class="project-item">
@@ -375,7 +531,7 @@
         <p style="margin-top: 2rem; font-weight: 600; font-size: 1.1rem; color: var(--color-accent);">... und vieles, vieles mehr</p>
     </section>
 
-    <section>
+    <section id="current">
         <h2>Momentane Projekte</h2>
         
         <div class="project-item">
@@ -410,5 +566,9 @@
     <footer>
         <p>© 2026 Fabian Ternis</p>
     </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>
