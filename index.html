@@ -97,6 +97,8 @@
         section:nth-child(3) { animation-delay: 0.4s; }
         section:nth-child(4) { animation-delay: 0.6s; }
         section:nth-child(5) { animation-delay: 0.8s; }
+        section:nth-child(6) { animation-delay: 1s; }
+        section:nth-child(7) { animation-delay: 1.2s; }
 
         p {
             margin-bottom: 1rem;
@@ -170,6 +172,17 @@
             font-size: 1.05rem;
         }
 
+        .project-link.disabled {
+            color: var(--color-border);
+            cursor: not-allowed;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .project-link.disabled:hover {
+            border-bottom-color: transparent;
+        }
+
         .project-status {
             display: inline-block;
             font-size: 0.75rem;
@@ -206,7 +219,7 @@
             font-size: 0.9rem;
             color: var(--color-accent);
             opacity: 0;
-            animation: fadeIn 0.8s ease-out 1s forwards;
+            animation: fadeIn 0.8s ease-out 1.4s forwards;
         }
 
         @keyframes fadeInUp {
@@ -258,6 +271,18 @@
     </section>
 
     <section>
+        <h2>Socials</h2>
+        <div class="portfolio-links">
+            <a href="https://github.com/michaelninder" class="portfolio-link" target="_blank">
+                <span style="opacity: 0.7;">GitHub:</span> michaelninder
+            </a>
+            <a href="https://instagram.com/ternisfabian" class="portfolio-link" target="_blank">
+                <span style="opacity: 0.7;">Instagram:</span> ternisfabian
+            </a>
+        </div>
+    </section>
+
+    <section>
         <h2>Portfolio-Seiten</h2>
         <div class="portfolio-links">
             <a href="https://fabianternis.de" class="portfolio-link" target="_blank">fabianternis.de</a>
@@ -265,6 +290,7 @@
             <a href="https://michaelninder.de" class="portfolio-link" target="_blank">michaelninder.de</a>
             <a href="https://fabian-ternis.de" class="portfolio-link" target="_blank">fabian-ternis.de</a>
             <a href="https://fternis.de" class="portfolio-link" target="_blank">fternis.de</a>
+            <a href="https://pleasehireme.eu" class="portfolio-link" target="_blank">pleasehireme.eu</a>
         </div>
     </section>
 
@@ -272,7 +298,7 @@
         <h2>Projekte</h2>
         
         <div class="project-item">
-            <a href="https://xp-craft.de" class="project-link" target="_blank">xp-craft.de</a>
+            <span class="project-link disabled">xp-craft.de</span>
             <span class="project-status">Down</span>
             <p class="project-description">Minecraft-Server und Website</p>
         </div>
@@ -288,7 +314,7 @@
         </div>
 
         <div class="project-item">
-            <a href="https://xp-host.de" class="project-link" target="_blank">xp-host.de</a>
+            <span class="project-link disabled">xp-host.de</span>
             <span class="project-status">Down</span>
             <p class="project-description">Minecraft-Hoster basierend auf Pterodactyl</p>
         </div>
@@ -310,7 +336,7 @@
         </div>
 
         <div class="project-item">
-            <a href="https://dsc.pics" class="project-link" target="_blank">dsc.pics</a>
+            <span class="project-link disabled">dsc.pics</span>
             <span class="project-status">Down</span>
             <p class="project-description">Discord Image-Host, operierend unter europehost.eu (unter xpsystems.eu)</p>
         </div>
@@ -320,7 +346,59 @@
             <p class="project-description">Portfolio-API für Entwickler (by MTEX.dev)</p>
         </div>
 
+        <div class="project-item">
+            <span class="project-link disabled">yourlink.app</span>
+            <span class="project-status">Down</span>
+            <p class="project-description">Free Link-Shortener</p>
+        </div>
+
+        <div class="project-item">
+            <a href="https://ivoternis.de" class="project-link" target="_blank">ivoternis.de</a>
+            <p class="project-description">Linktree für Ivo Ternis</p>
+        </div>
+
+        <div class="project-item">
+            <a href="https://tw.mtex.dev" class="project-link" target="_blank">tw.mtex.dev</a>
+            <p class="project-description">TailwindCSS Components Library</p>
+        </div>
+
+        <div class="project-item">
+            <a href="https://nx.mtex.dev" class="project-link" target="_blank">nx.mtex.dev</a>
+            <p class="project-description">Testing-API</p>
+        </div>
+
+        <div class="project-item">
+            <a href="https://api-sandbox.de" class="project-link" target="_blank">api-sandbox.de</a>
+            <p class="project-description">Ready-to-use REST API für deine nächsten Prototypen (momentan nur Playground)</p>
+        </div>
+
         <p style="margin-top: 2rem; font-weight: 600; font-size: 1.1rem; color: var(--color-accent);">... und vieles, vieles mehr</p>
+    </section>
+
+    <section>
+        <h2>Momentane Projekte</h2>
+        
+        <div class="project-item">
+            <a href="https://getmy.blog" class="project-link" target="_blank">getmy.blog</a>
+            <p class="project-description">Free Blogging-API für Entwickler (by MTEX.dev)</p>
+        </div>
+
+        <div class="project-item">
+            <a href="https://gimy.site" class="project-link" target="_blank">gimy.site</a>
+            <p class="project-description">Free, Static Webhosting by MTEX.dev</p>
+        </div>
+
+        <div class="project-item">
+            <span class="project-link">yourlink.app</span>
+            <p class="project-description">Rework von yourlink.app</p>
+        </div>
+
+        <div class="project-item">
+            <span class="project-link">mtex.dev Platform</span>
+            <p class="project-description">Building a Complete Platform with developer-tools like go.mtex.dev (Shortlink-API for applications), pulse.mtex.dev, assets.mtex.dev und VIELE, VIELE mehr ...</p>
+        </div>
+
+        <p style="margin-top: 2rem; font-weight: 600; font-size: 1.1rem; color: var(--color-accent);">... und noch vieles mehr</p>
     </section>
 
     <section>
