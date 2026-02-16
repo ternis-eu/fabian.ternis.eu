@@ -142,15 +142,17 @@
                 position: fixed;
                 left: 0;
                 right: 0;
-                top: 0;
-                margin-top: 0;
+                bottom: 0;
+                top: auto;
+                margin-bottom: 0;
                 transform: none;
                 flex-direction: row;
                 justify-content: center;
                 gap: 0.75rem;
                 padding: 0.75rem;
                 background: rgba(245, 241, 235, 0.95);
-                border-bottom: 1px solid var(--color-border);
+                border-top: 1px solid var(--color-border);
+                border-bottom: none;
                 backdrop-filter: blur(10px);
             }
 
@@ -170,7 +172,8 @@
             }
 
             body {
-                padding-top: 6rem;
+                padding-top: 2rem;
+                padding-bottom: 6rem;
             }
         }
 
@@ -352,12 +355,63 @@
         footer {
             margin-top: 4rem;
             padding-top: 2rem;
+            padding-bottom: 3rem;
             border-top: 1px solid var(--color-border);
             text-align: center;
             font-size: 0.9rem;
             color: var(--color-accent);
             opacity: 0;
             animation: fadeIn 0.8s ease-out 1.4s forwards;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        .footer-section {
+            text-align: left;
+            max-width: 350px;
+        }
+
+        .footer-section h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--color-text);
+        }
+
+        .footer-section p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-section a {
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        @media (max-width: 600px) {
+            .footer-links {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            footer {
+                padding-bottom: 8rem;
+            }
         }
 
         @keyframes fadeInUp {
@@ -392,6 +446,10 @@
             .portfolio-links {
                 flex-direction: column;
             }
+        }
+
+        a {
+            width: fit-content;
         }
     </style>
 </head>
@@ -586,6 +644,21 @@
     </section>
 
     <footer>
+        <div class="footer-links">
+            <div class="footer-section">
+                <h3><a href="https://mtex.dev" target="_blank">mtex.dev</a></h3>
+                <p>"Building the tools we actually want to use."</p>
+                <p>A developer-first ecosystem focused on simplicity, speed, and open-source transparency.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3><a href="https://ternis.eu" target="_blank">ternis.eu</a></h3>
+                <p style="margin-bottom: 0.75rem;">Familie Ternis:</p>
+                <a href="https://fabianternis.de" target="_blank">Fabian Ternis</a>
+                <a href="https://ivoternis.de" target="_blank">Ivo Ternis</a>
+            </div>
+        </div>
+
         <p>© 2026 Fabian Ternis</p>
     </footer>
 
