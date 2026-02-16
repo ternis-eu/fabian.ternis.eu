@@ -20,6 +20,28 @@
             --font-body: 'EB Garamond', serif;
         }
 
+        /* Dark mode colors */
+        [data-theme="dark"] {
+            --color-bg: #2a2520;
+            --color-text: #e8e4de;
+            --color-accent: #c4a882;
+            --color-border: #4a453f;
+            --color-link: #b89968;
+            --color-link-hover: #e8e4de;
+        }
+
+        /* Respect system preference when theme is 'system' */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --color-bg: #2a2520;
+                --color-text: #e8e4de;
+                --color-accent: #c4a882;
+                --color-border: #4a453f;
+                --color-link: #b89968;
+                --color-link-hover: #e8e4de;
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -35,6 +57,58 @@
             padding: 2rem 1.5rem;
             max-width: 800px;
             margin: 0 auto;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            /*border-radius: .45rem;*/
+            border-radius: 1rem;
+            corner-shape: squircle;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out 0.3s forwards;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(139, 115, 85, 0.15);
+            border-color: var(--color-accent);
+            transform: scale(1.025);
+        }
+
+        [data-theme="dark"] .theme-toggle:hover {
+            background: rgba(196, 168, 130, 0.15);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--color-accent);
+            transition: stroke 0.3s ease;
+        }
+
+        .theme-toggle:hover svg {
+            stroke: var(--color-text);
+        }
+
+        #themeIcon {
+            margin: 0;
+            padding: 0;
+            width: 20px;
+            height: 20px;
         }
 
         /* Navigation Styles */
@@ -58,7 +132,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(245, 241, 235, 0.9);
+            background: var(--color-bg);
             border: 1px solid var(--color-border);
             border-radius: 50%;
             cursor: pointer;
@@ -70,6 +144,10 @@
             background: rgba(139, 115, 85, 0.15);
             border-color: var(--color-accent);
             transform: scale(1.1);
+        }
+
+        [data-theme="dark"] .nav-item:hover {
+            background: rgba(196, 168, 130, 0.15);
         }
 
         .nav-item svg {
@@ -150,7 +228,7 @@
                 justify-content: center;
                 gap: 0.75rem;
                 padding: 0.75rem;
-                background: rgba(245, 241, 235, 0.95);
+                background: var(--color-bg);
                 border-top: 1px solid var(--color-border);
                 border-bottom: none;
                 backdrop-filter: blur(10px);
@@ -251,6 +329,7 @@
             border-bottom: 1px solid transparent;
             transition: all 0.3s ease;
             position: relative;
+            width: fit-content;
         }
 
         a:hover {
@@ -447,13 +526,14 @@
                 flex-direction: column;
             }
         }
-
-        a {
-            width: fit-content;
-        }
     </style>
 </head>
 <body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Theme wechseln">
+        <span id="themeIcon"></span>
+    </button>
+
     <!-- Navigation -->
     <nav class="nav-container">
         <a href="#about" class="nav-item" data-tooltip="Über mich">
@@ -489,11 +569,11 @@
     <section id="socials">
         <h2>Socials</h2>
         <div class="portfolio-links">
-            <a href="mailto:fabian@ternis.eu" class="portfolio-link">
-                <span style="opacity: 0.7;">E-Mail:</span> fabian@ternis.eu
+            <a href="#" class="portfolio-link email-link" data-user="fabian" data-domain="ternis.eu">
+                <span style="opacity: 0.7;">E-Mail:</span> <span class="email-text"></span>
             </a>
-            <a href="mailto:f.ternis@xpsystems.eu" class="portfolio-link">
-                <span style="opacity: 0.7;">E-Mail:</span> f.ternis@xpsystems.eu
+            <a href="#" class="portfolio-link email-link" data-user="f.ternis" data-domain="xpsystems.eu">
+                <span style="opacity: 0.7;">E-Mail:</span> <span class="email-text"></span>
             </a>
             <a href="https://github.com/michaelninder" class="portfolio-link" target="_blank">
                 <span style="opacity: 0.7;">GitHub:</span> michaelninder
@@ -654,7 +734,7 @@
             <div class="footer-section">
                 <h3><a href="https://ternis.eu" target="_blank">ternis.eu</a></h3>
                 <p style="margin-bottom: 0.75rem;">Familie Ternis:</p>
-                <a href="https://fabianternis.de" target="_blank">Fabian Ternis</a>
+                <a href="https://fabian.ternis.eu" target="_blank">Fabian Ternis</a>
                 <a href="https://ivoternis.de" target="_blank">Ivo Ternis</a>
             </div>
         </div>
@@ -664,6 +744,63 @@
 
     <script>
         lucide.createIcons();
+
+        document.querySelectorAll('.email-link').forEach(link => {
+            const user = link.getAttribute('data-user');
+            const domain = link.getAttribute('data-domain');
+            const email = user + '@' + domain;
+            
+            link.href = 'mailto:' + email;
+            link.querySelector('.email-text').textContent = email;
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        let currentTheme = localStorage.getItem('theme') || 'system';
+
+        const icons = {
+            sun: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun-icon lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+            moon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon-icon lucide-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>',
+            monitor: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-icon lucide-monitor"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>'
+        };
+
+        function applyTheme(theme) {
+            if (theme === 'system') {
+                html.removeAttribute('data-theme');
+            } else {
+                html.setAttribute('data-theme', theme);
+            }
+            updateIcon(theme);
+        }
+
+        function updateIcon(theme) {
+            if (theme === 'system') {
+                themeIcon.innerHTML = icons.monitor;
+            } else if (theme === 'light') {
+                themeIcon.innerHTML = icons.sun;
+            } else {
+                themeIcon.innerHTML = icons.moon;
+            }
+        }
+
+        function cycleTheme() {
+            if (currentTheme === 'system') {
+                currentTheme = 'light';
+            } else if (currentTheme === 'light') {
+                currentTheme = 'dark';
+            } else {
+                currentTheme = 'system';
+            }
+            
+            localStorage.setItem('theme', currentTheme);
+            applyTheme(currentTheme);
+        }
+
+        applyTheme(currentTheme);
+
+        themeToggle.addEventListener('click', cycleTheme);
     </script>
 </body>
 </html>
