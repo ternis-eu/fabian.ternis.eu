@@ -142,7 +142,8 @@
                 position: fixed;
                 left: 0;
                 right: 0;
-                top: 1rem;
+                top: 0;
+                margin-top: 0;
                 transform: none;
                 flex-direction: row;
                 justify-content: center;
@@ -169,7 +170,7 @@
             }
 
             body {
-                padding-top: 5rem;
+                padding-top: 6rem;
             }
         }
 
@@ -416,6 +417,7 @@
 
     <header>
         <h1>Fabian Ternis</h1>
+        <p style="font-size: 1.1rem; color: var(--color-accent); margin-bottom: 1rem; opacity: 0.8;">@michaelninder</p>
         <p class="intro">Selbsterlernter Webentwickler aus Deutschland</p>
         <p class="subtitle">Rheinland-Pfalz • Laravel PHP</p>
     </header>
@@ -429,6 +431,12 @@
     <section id="socials">
         <h2>Socials</h2>
         <div class="portfolio-links">
+            <a href="mailto:fabian@ternis.eu" class="portfolio-link">
+                <span style="opacity: 0.7;">E-Mail:</span> fabian@ternis.eu
+            </a>
+            <a href="mailto:f.ternis@xpsystems.eu" class="portfolio-link">
+                <span style="opacity: 0.7;">E-Mail:</span> f.ternis@xpsystems.eu
+            </a>
             <a href="https://github.com/michaelninder" class="portfolio-link" target="_blank">
                 <span style="opacity: 0.7;">GitHub:</span> michaelninder
             </a>
@@ -478,23 +486,29 @@
         <div class="project-item">
             <a href="https://xpsystems.eu" class="project-link" target="_blank">xpsystems.eu</a> / 
             <a href="https://xpsystems.de" class="project-link" target="_blank">xpsystems.de</a>
-            <p class="project-description">Mein Hauptunternehmen, unter dem alle Services betrieben werden</p>
+            <p class="project-description">Mein Projekt-Label, unter dem alle meine Services laufen</p>
         </div>
 
         <div class="project-item">
             <a href="https://europehost.eu" class="project-link" target="_blank">europehost.eu</a>
-            <p class="project-description">Tochterunternehmen von xpsystems</p>
+            <p class="project-description">Teil-Projekt von xpsystems</p>
         </div>
 
         <div class="project-item">
             <a href="https://mtex.dev" class="project-link" target="_blank">mtex.dev</a>
-            <p class="project-description">Entwickler-orientierte Plattform — "Building the tools we actually want to use"</p>
+            <p class="project-description">Entwickler-orientierte Plattform — Wir bauen die Tools, die wir wirklich nutzen wollen</p>
+            <p class="project-description" style="margin-top: 0.3rem; font-size: 0.85rem;">
+                <a href="https://instagram.com/mtexdotdev" target="_blank" style="color: var(--color-link);">Instagram: @mtexdotdev</a>
+            </p>
         </div>
 
         <div class="project-item">
             <span class="project-link disabled">dsc.pics</span>
             <span class="project-status">Down</span>
             <p class="project-description">Discord Bild-Hosting-Service, betrieben unter europehost.eu (xpsystems.eu)</p>
+            <p class="project-description" style="margin-top: 0.3rem; font-size: 0.85rem;">
+                <a href="https://x.com/dscdotpics" target="_blank" style="color: var(--color-link);">X: @dscdotpics</a>
+            </p>
         </div>
 
         <div class="project-item">
