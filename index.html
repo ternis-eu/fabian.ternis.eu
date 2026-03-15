@@ -20,7 +20,6 @@
             --font-body: 'EB Garamond', serif;
         }
 
-        /* Dark mode colors */
         [data-theme="dark"] {
             --color-bg: #2a2520;
             --color-text: #e8e4de;
@@ -30,7 +29,6 @@
             --color-link-hover: #e8e4de;
         }
 
-        /* Respect system preference when theme is 'system' */
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
                 --color-bg: #2a2520;
@@ -48,6 +46,36 @@
             box-sizing: border-box;
         }
 
+        /* ── Scroll progress bar ── */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: var(--color-accent);
+            z-index: 2000;
+            transition: width 0.1s linear;
+            opacity: 0.7;
+        }
+
+        /* ── Grain overlay ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.028;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 200px 200px;
+        }
+
+        [data-theme="dark"] body::before {
+            opacity: 0.045;
+        }
+
         body {
             font-family: var(--font-body);
             font-size: 18px;
@@ -60,7 +88,7 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Theme Toggle Button */
+        /* ── Theme Toggle ── */
         .theme-toggle {
             position: fixed;
             top: 2rem;
@@ -72,25 +100,26 @@
             justify-content: center;
             background: var(--color-bg);
             border: 1px solid var(--color-border);
-            /*border-radius: .45rem;*/
             border-radius: 1rem;
-            corner-shape: squircle;
             cursor: pointer;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
             z-index: 1001;
             opacity: 0;
             animation: fadeIn 0.8s ease-out 0.3s forwards;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
 
         .theme-toggle:hover {
             background: rgba(139, 115, 85, 0.15);
             border-color: var(--color-accent);
             transform: scale(1.025);
+            box-shadow: 0 4px 14px rgba(139,115,85,0.18);
         }
 
         [data-theme="dark"] .theme-toggle:hover {
             background: rgba(196, 168, 130, 0.15);
+            box-shadow: 0 4px 14px rgba(196,168,130,0.12);
         }
 
         .theme-toggle svg {
@@ -100,18 +129,11 @@
             transition: stroke 0.3s ease;
         }
 
-        .theme-toggle:hover svg {
-            stroke: var(--color-text);
-        }
+        .theme-toggle:hover svg { stroke: var(--color-text); }
 
-        #themeIcon {
-            margin: 0;
-            padding: 0;
-            width: 20px;
-            height: 20px;
-        }
+        #themeIcon { margin: 0; padding: 0; width: 20px; height: 20px; }
 
-        /* Navigation Styles */
+        /* ── Navigation ── */
         .nav-container {
             position: fixed;
             right: 2rem;
@@ -138,15 +160,23 @@
             cursor: pointer;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         .nav-item:hover {
             background: rgba(139, 115, 85, 0.15);
             border-color: var(--color-accent);
             transform: scale(1.1);
+            box-shadow: 0 4px 14px rgba(139,115,85,0.18);
         }
 
-        [data-theme="dark"] .nav-item:hover {
+        .nav-item.active {
+            background: rgba(139, 115, 85, 0.12);
+            border-color: var(--color-accent);
+        }
+
+        [data-theme="dark"] .nav-item:hover,
+        [data-theme="dark"] .nav-item.active {
             background: rgba(196, 168, 130, 0.15);
         }
 
@@ -157,9 +187,8 @@
             transition: stroke 0.3s ease;
         }
 
-        .nav-item:hover svg {
-            stroke: var(--color-text);
-        }
+        .nav-item:hover svg,
+        .nav-item.active svg { stroke: var(--color-text); }
 
         /* Tooltip */
         .nav-item::after {
@@ -186,8 +215,7 @@
             right: calc(100% + 0.5rem);
             top: 50%;
             transform: translateY(-50%);
-            width: 0;
-            height: 0;
+            width: 0; height: 0;
             border-top: 6px solid transparent;
             border-bottom: 6px solid transparent;
             border-left: 6px solid var(--color-text);
@@ -197,31 +225,22 @@
         }
 
         .nav-item:hover::after,
-        .nav-item:hover::before {
-            opacity: 1;
-        }
+        .nav-item:hover::before { opacity: 1; }
 
-        /* Smooth scrolling */
         html {
             scroll-behavior: smooth;
             scroll-padding-top: 2rem;
         }
 
-        /* Add padding on desktop for right nav */
         @media (min-width: 901px) {
-            body {
-                padding-right: 8rem;
-            }
+            body { padding-right: 8rem; }
         }
 
-        /* Mobile Navigation */
+        /* ── Mobile nav ── */
         @media (max-width: 900px) {
             .nav-container {
                 position: fixed;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                top: auto;
+                left: 0; right: 0; bottom: 0; top: auto;
                 margin-bottom: 0;
                 transform: none;
                 flex-direction: row;
@@ -230,37 +249,40 @@
                 padding: 0.75rem;
                 background: var(--color-bg);
                 border-top: 1px solid var(--color-border);
-                border-bottom: none;
                 backdrop-filter: blur(10px);
             }
 
-            .nav-item {
-                width: 40px;
-                height: 40px;
-            }
+            .nav-item { width: 40px; height: 40px; }
+            .nav-item svg { width: 18px; height: 18px; }
+            .nav-item::after, .nav-item::before { display: none; }
 
-            .nav-item svg {
-                width: 18px;
-                height: 18px;
-            }
-
-            .nav-item::after,
-            .nav-item::before {
-                display: none;
-            }
-
-            body {
-                padding-top: 2rem;
-                padding-bottom: 6rem;
-            }
+            body { padding-top: 2rem; padding-bottom: 6rem; }
         }
 
+        /* ── Header ── */
         header {
             margin-bottom: 4rem;
             padding-bottom: 2rem;
             border-bottom: 1px solid var(--color-border);
             opacity: 0;
             animation: fadeInUp 0.8s ease-out forwards;
+            position: relative;
+        }
+
+        /* decorative drop-cap-style glyph behind the name */
+        header::before {
+            content: 'F';
+            position: absolute;
+            top: -0.55rem;
+            left: -1.5rem;
+            font-family: var(--font-display);
+            font-size: 9rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            opacity: 0.04;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
         }
 
         h1 {
@@ -281,6 +303,19 @@
             margin-top: 3rem;
             color: var(--color-accent);
             letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        /* thin rule extending from h2 */
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--color-border);
+            margin-left: 0.5rem;
+            opacity: 0.7;
         }
 
         h3 {
@@ -306,22 +341,20 @@
             margin-bottom: 0.3rem;
         }
 
+        /* ── Sections — scroll-reveal instead of CSS delay ── */
         section {
             margin-bottom: 3rem;
             opacity: 0;
-            animation: fadeInUp 0.8s ease-out forwards;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
         }
 
-        section:nth-child(2) { animation-delay: 0.2s; }
-        section:nth-child(3) { animation-delay: 0.4s; }
-        section:nth-child(4) { animation-delay: 0.6s; }
-        section:nth-child(5) { animation-delay: 0.8s; }
-        section:nth-child(6) { animation-delay: 1s; }
-        section:nth-child(7) { animation-delay: 1.2s; }
-
-        p {
-            margin-bottom: 1rem;
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
+
+        p { margin-bottom: 1rem; }
 
         a {
             color: var(--color-link);
@@ -337,10 +370,7 @@
             border-bottom-color: var(--color-link-hover);
         }
 
-        ul {
-            list-style: none;
-            margin-bottom: 1rem;
-        }
+        ul { list-style: none; margin-bottom: 1rem; }
 
         ul li {
             margin-bottom: 0.7rem;
@@ -356,10 +386,9 @@
             font-weight: 600;
         }
 
-        .link-group {
-            margin-bottom: 2rem;
-        }
+        .link-group { margin-bottom: 2rem; }
 
+        /* ── Portfolio links ── */
         .portfolio-links {
             display: flex;
             flex-wrap: wrap;
@@ -380,11 +409,26 @@
             background: rgba(139, 115, 85, 0.15);
             border-color: var(--color-accent);
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139,115,85,0.12);
         }
 
+        /* ── Project items ── */
         .project-item {
-            margin-bottom: 1rem;
-            padding: 0.8rem 0;
+            margin-bottom: 0.25rem;
+            padding: 0.85rem 1rem;
+            border-left: 2px solid transparent;
+            transition: border-color 0.25s ease, background 0.25s ease, padding-left 0.25s ease;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .project-item:hover {
+            border-left-color: var(--color-accent);
+            background: rgba(139, 115, 85, 0.05);
+            padding-left: 1.3rem;
+        }
+
+        [data-theme="dark"] .project-item:hover {
+            background: rgba(196, 168, 130, 0.06);
         }
 
         .project-link {
@@ -399,38 +443,104 @@
             pointer-events: none;
         }
 
-        .project-link.disabled:hover {
-            border-bottom-color: transparent;
-        }
+        .project-link.disabled:hover { border-bottom-color: transparent; }
 
+        /* ── Status badges ── */
         .project-status {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 0.2rem 0.5rem;
-            background: rgba(139, 115, 85, 0.2);
-            color: var(--color-accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            padding: 0.2rem 0.55rem;
             border-radius: 2px;
             margin-left: 0.5rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
+            vertical-align: middle;
+        }
+
+        .project-status.down {
+            background: rgba(180, 80, 60, 0.1);
+            color: #a05040;
+        }
+
+        [data-theme="dark"] .project-status.down {
+            background: rgba(220, 100, 80, 0.12);
+            color: #c07060;
+        }
+
+        .project-status.live {
+            background: rgba(60, 140, 90, 0.1);
+            color: #3a8060;
+        }
+
+        [data-theme="dark"] .project-status.live {
+            background: rgba(80, 180, 110, 0.1);
+            color: #60b080;
+        }
+
+        /* pulsing dot */
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .project-status.down .status-dot {
+            background: #a05040;
+        }
+
+        .project-status.live .status-dot {
+            background: #3a8060;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        [data-theme="dark"] .project-status.live .status-dot { background: #60b080; }
+        [data-theme="dark"] .project-status.down .status-dot { background: #c07060; }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
         }
 
         .project-description {
             font-size: 0.95rem;
             color: var(--color-text);
-            opacity: 0.8;
+            opacity: 0.78;
             margin-top: 0.3rem;
             font-style: italic;
         }
 
+        /* ── Fun fact ── */
         .fun-fact {
             background: rgba(139, 115, 85, 0.08);
             padding: 1.5rem;
             border-left: 3px solid var(--color-accent);
             margin-top: 2rem;
             font-style: italic;
+            border-radius: 0 4px 4px 0;
+            position: relative;
+            overflow: hidden;
         }
 
+        .fun-fact::after {
+            content: '90+';
+            position: absolute;
+            right: 1rem;
+            bottom: -0.8rem;
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            opacity: 0.07;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* ── Footer ── */
         footer {
             margin-top: 4rem;
             padding-top: 2rem;
@@ -478,57 +588,43 @@
             margin-bottom: 0.4rem;
         }
 
+        /* ── Custom scrollbar ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-border);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
         @media (max-width: 600px) {
-            .footer-links {
-                flex-direction: column;
-                gap: 2rem;
-            }
-
-            .footer-section {
-                text-align: center;
-            }
-
-            footer {
-                padding-bottom: 8rem;
-            }
+            .footer-links { flex-direction: column; gap: 2rem; }
+            .footer-section { text-align: center; }
+            footer { padding-bottom: 8rem; }
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeIn {
             from { opacity: 0; }
-            to { opacity: 1; }
+            to   { opacity: 1; }
         }
 
         @media (max-width: 600px) {
-            body {
-                padding: 1.5rem 1rem;
-            }
-            
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            h2 {
-                font-size: 1.7rem;
-            }
-            
-            .portfolio-links {
-                flex-direction: column;
-            }
+            body { padding: 1.5rem 1rem; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.7rem; }
+            .portfolio-links { flex-direction: column; }
         }
     </style>
 </head>
 <body>
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- Theme Toggle -->
     <button class="theme-toggle" id="themeToggle" aria-label="Theme wechseln">
         <span id="themeIcon"></span>
@@ -536,21 +632,11 @@
 
     <!-- Navigation -->
     <nav class="nav-container">
-        <a href="#about" class="nav-item" data-tooltip="Über mich">
-            <i data-lucide="user"></i>
-        </a>
-        <a href="#socials" class="nav-item" data-tooltip="Socials">
-            <i data-lucide="share-2"></i>
-        </a>
-        <a href="#portfolio" class="nav-item" data-tooltip="Portfolio">
-            <i data-lucide="briefcase"></i>
-        </a>
-        <a href="#projects" class="nav-item" data-tooltip="Projekte">
-            <i data-lucide="code"></i>
-        </a>
-        <a href="#current" class="nav-item" data-tooltip="Momentan">
-            <i data-lucide="zap"></i>
-        </a>
+        <a href="#about"     class="nav-item" data-tooltip="Über mich"><i data-lucide="user"></i></a>
+        <a href="#socials"   class="nav-item" data-tooltip="Socials"><i data-lucide="share-2"></i></a>
+        <a href="#portfolio" class="nav-item" data-tooltip="Portfolio"><i data-lucide="briefcase"></i></a>
+        <a href="#projects"  class="nav-item" data-tooltip="Projekte"><i data-lucide="code"></i></a>
+        <a href="#current"   class="nav-item" data-tooltip="Momentan"><i data-lucide="zap"></i></a>
     </nav>
 
     <header>
@@ -587,53 +673,58 @@
     <section id="portfolio">
         <h2>Portfolio-Seiten</h2>
         <div class="portfolio-links">
-            <a href="https://fabianternis.de" class="portfolio-link" target="_blank">fabianternis.de</a>
-            <a href="https://fabianternis.dev" class="portfolio-link" target="_blank">fabianternis.dev</a>
-            <a href="https://michaelninder.de" class="portfolio-link" target="_blank">michaelninder.de</a>
-            <a href="https://fabian-ternis.de" class="portfolio-link" target="_blank">fabian-ternis.de</a>
-            <a href="https://fternis.de" class="portfolio-link" target="_blank">fternis.de</a>
-            <a href="https://pleasehireme.eu" class="portfolio-link" target="_blank">pleasehireme.eu</a>
+            <a href="https://fabianternis.de"    class="portfolio-link" target="_blank">fabianternis.de</a>
+            <a href="https://fabianternis.dev"   class="portfolio-link" target="_blank">fabianternis.dev</a>
+            <a href="https://michaelninder.de"   class="portfolio-link" target="_blank">michaelninder.de</a>
+            <a href="https://fabian-ternis.de"   class="portfolio-link" target="_blank">fabian-ternis.de</a>
+            <a href="https://fternis.de"         class="portfolio-link" target="_blank">fternis.de</a>
+            <a href="https://pleasehireme.eu"    class="portfolio-link" target="_blank">pleasehireme.eu</a>
         </div>
     </section>
 
     <section id="projects">
         <h2>Projekte</h2>
-        
+
         <div class="project-item">
             <span class="project-link disabled">xp-craft.de</span>
-            <span class="project-status">Down</span>
+            <span class="project-status down"><span class="status-dot"></span>Down</span>
             <p class="project-description">Minecraft-Server mit zugehöriger Website</p>
         </div>
 
         <div class="project-item">
             <a href="https://louixch.de" class="project-link" target="_blank">louixch.de</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Portfolio- und Informationsseite für Louixch (Louis H.)</p>
         </div>
 
         <div class="project-item">
             <a href="https://DogWaterDev.de" class="project-link" target="_blank">DogWaterDev.de</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Portfolio-Website für DogWaterDev (Ramsay Brewer)</p>
         </div>
 
         <div class="project-item">
             <span class="project-link disabled">xp-host.de</span>
-            <span class="project-status">Down</span>
+            <span class="project-status down"><span class="status-dot"></span>Down</span>
             <p class="project-description">Minecraft-Hosting-Dienst basierend auf Pterodactyl</p>
         </div>
 
         <div class="project-item">
-            <a href="https://xpsystems.eu" class="project-link" target="_blank">xpsystems.eu</a> / 
+            <a href="https://xpsystems.eu" class="project-link" target="_blank">xpsystems.eu</a> /
             <a href="https://xpsystems.de" class="project-link" target="_blank">xpsystems.de</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Mein Projekt-Label, unter dem alle meine Services laufen</p>
         </div>
 
         <div class="project-item">
             <a href="https://europehost.eu" class="project-link" target="_blank">europehost.eu</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Teil-Projekt von xpsystems</p>
         </div>
 
         <div class="project-item">
             <a href="https://mtex.dev" class="project-link" target="_blank">mtex.dev</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Entwickler-orientierte Plattform — Wir bauen die Tools, die wir wirklich nutzen wollen</p>
             <p class="project-description" style="margin-top: 0.3rem; font-size: 0.85rem;">
                 <a href="https://instagram.com/mtexdotdev" target="_blank" style="color: var(--color-link);">Instagram: @mtexdotdev</a>
@@ -642,7 +733,7 @@
 
         <div class="project-item">
             <span class="project-link disabled">dsc.pics</span>
-            <span class="project-status">Down</span>
+            <span class="project-status down"><span class="status-dot"></span>Down</span>
             <p class="project-description">Discord Bild-Hosting-Service, betrieben unter europehost.eu (xpsystems.eu)</p>
             <p class="project-description" style="margin-top: 0.3rem; font-size: 0.85rem;">
                 <a href="https://x.com/dscdotpics" target="_blank" style="color: var(--color-link);">X: @dscdotpics</a>
@@ -651,40 +742,46 @@
 
         <div class="project-item">
             <a href="https://getmy.name" class="project-link" target="_blank">getmy.name</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Portfolio-API für Entwickler (entwickelt von MTEX.dev)</p>
         </div>
 
         <div class="project-item">
             <span class="project-link disabled">yourlink.app</span>
-            <span class="project-status">Down</span>
+            <span class="project-status down"><span class="status-dot"></span>Down</span>
             <p class="project-description">Kostenloser Link-Shortening-Dienst</p>
         </div>
 
         <div class="project-item">
             <a href="https://ivoternis.de" class="project-link" target="_blank">ivoternis.de</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Linktree-Alternative für Ivo Ternis</p>
         </div>
 
         <div class="project-item">
             <a href="https://tw.mtex.dev" class="project-link" target="_blank">tw.mtex.dev</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">TailwindCSS Komponenten-Bibliothek</p>
         </div>
 
         <div class="project-item">
             <a href="https://nx.mtex.dev" class="project-link" target="_blank">nx.mtex.dev</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Testing-API für Entwickler</p>
         </div>
 
         <div class="project-item">
             <a href="https://api-sandbox.de" class="project-link" target="_blank">api-sandbox.de</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Sofort einsatzbereite REST API für schnelle Prototypen (aktuell nur Playground verfügbar)</p>
         </div>
 
         <div class="project-item">
-            <a href="https://bildungsbereich-rlp.de" class="project-link" target="_blank">bildungsbereich-rlp.de</a> / 
-            <a href="https://bildungslogin-rlp.de" class="project-link" target="_blank">bildungslogin-rlp.de</a> / 
-            <a href="https://schulchat-rlp.de" class="project-link" target="_blank">schulchat-rlp.de</a> / 
-            <a href="https://schulkampus-rlp.de" class="project-link" target="_blank">schulkampus-rlp.de</a>
+            <a href="https://bildungsbereich-rlp.de" class="project-link" target="_blank">bildungsbereich-rlp.de</a> /
+            <a href="https://bildungslogin-rlp.de"   class="project-link" target="_blank">bildungslogin-rlp.de</a> /
+            <a href="https://schulchat-rlp.de"       class="project-link" target="_blank">schulchat-rlp.de</a> /
+            <a href="https://schulkampus-rlp.de"     class="project-link" target="_blank">schulkampus-rlp.de</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Anti-Phishing Aufklärungsseiten für das Bildungsportal Rheinland-Pfalz</p>
         </div>
 
@@ -693,14 +790,16 @@
 
     <section id="current">
         <h2>Momentane Projekte</h2>
-        
+
         <div class="project-item">
             <a href="https://getmy.blog" class="project-link" target="_blank">getmy.blog</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Kostenlose Blogging-API für Entwickler (entwickelt von MTEX.dev)</p>
         </div>
 
         <div class="project-item">
             <a href="https://gimy.site" class="project-link" target="_blank">gimy.site</a>
+            <span class="project-status live"><span class="status-dot"></span>Live</span>
             <p class="project-description">Kostenloses, statisches Webhosting von MTEX.dev</p>
         </div>
 
@@ -711,7 +810,7 @@
 
         <div class="project-item">
             <span class="project-link">mtex.dev Platform</span>
-            <p class="project-description">Aufbau einer umfassenden Entwickler-Plattform mit Tools wie go.mtex.dev (Shortlink-API für Anwendungen), pulse.mtex.dev, assets.mtex.dev und vielen weiteren ...</p>
+            <p class="project-description">Aufbau einer umfassenden Entwickler-Plattform mit Tools wie go.mtex.dev (Shortlink-API für Anwendungen), pulse.mtex.dev, assets.mtex.dev und vielen weiteren …</p>
         </div>
 
         <p style="margin-top: 2rem; font-weight: 600; font-size: 1.1rem; color: var(--color-accent);">... und noch vieles mehr</p>
@@ -735,7 +834,7 @@
                 <h3><a href="https://ternis.eu" target="_blank">ternis.eu</a></h3>
                 <p style="margin-bottom: 0.75rem;">Familie Ternis:</p>
                 <a href="https://fabian.ternis.eu" target="_blank">Fabian Ternis</a>
-                <a href="https://ivoternis.de" target="_blank">Ivo Ternis</a>
+                <a href="https://ivoternis.de"     target="_blank">Ivo Ternis</a>
             </div>
         </div>
 
@@ -745,62 +844,81 @@
     <script>
         lucide.createIcons();
 
+        /* ── Email obfuscation ── */
         document.querySelectorAll('.email-link').forEach(link => {
-            const user = link.getAttribute('data-user');
+            const user   = link.getAttribute('data-user');
             const domain = link.getAttribute('data-domain');
-            const email = user + '@' + domain;
-            
+            const email  = user + '@' + domain;
             link.href = 'mailto:' + email;
             link.querySelector('.email-text').textContent = email;
         });
 
+        /* ── Theme ── */
         const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const html = document.documentElement;
-
-        let currentTheme = localStorage.getItem('theme') || 'system';
+        const themeIcon   = document.getElementById('themeIcon');
+        const html        = document.documentElement;
+        let currentTheme  = localStorage.getItem('theme') || 'system';
 
         const icons = {
-            sun: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun-icon lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
-            moon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon-icon lucide-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>',
-            monitor: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-icon lucide-monitor"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>'
+            sun:     '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+            moon:    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>',
+            monitor: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>'
         };
 
         function applyTheme(theme) {
-            if (theme === 'system') {
-                html.removeAttribute('data-theme');
-            } else {
-                html.setAttribute('data-theme', theme);
-            }
+            if (theme === 'system') html.removeAttribute('data-theme');
+            else html.setAttribute('data-theme', theme);
             updateIcon(theme);
         }
 
         function updateIcon(theme) {
-            if (theme === 'system') {
-                themeIcon.innerHTML = icons.monitor;
-            } else if (theme === 'light') {
-                themeIcon.innerHTML = icons.sun;
-            } else {
-                themeIcon.innerHTML = icons.moon;
-            }
+            themeIcon.innerHTML = icons[theme === 'system' ? 'monitor' : theme === 'light' ? 'sun' : 'moon'];
         }
 
         function cycleTheme() {
-            if (currentTheme === 'system') {
-                currentTheme = 'light';
-            } else if (currentTheme === 'light') {
-                currentTheme = 'dark';
-            } else {
-                currentTheme = 'system';
-            }
-            
+            currentTheme = currentTheme === 'system' ? 'light' : currentTheme === 'light' ? 'dark' : 'system';
             localStorage.setItem('theme', currentTheme);
             applyTheme(currentTheme);
         }
 
         applyTheme(currentTheme);
-
         themeToggle.addEventListener('click', cycleTheme);
+
+        /* ── Scroll progress bar ── */
+        const progressBar = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop  = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.width = (scrollTop / scrollHeight * 100) + '%';
+        }, { passive: true });
+
+        /* ── IntersectionObserver — scroll-reveal for sections ── */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        /* ── Active nav highlighting ── */
+        const sections  = document.querySelectorAll('section[id]');
+        const navItems  = document.querySelectorAll('.nav-item');
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navItems.forEach(n => n.classList.remove('active'));
+                    const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+
+        sections.forEach(s => navObserver.observe(s));
     </script>
 </body>
 </html>
